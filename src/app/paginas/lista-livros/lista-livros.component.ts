@@ -39,9 +39,11 @@ export class ListaLivrosComponent implements OnInit {
   ];
 
   ngOnInit() {
-    this.livroService.obterLivros().subscribe((livros: Livro[]) => {
-      this.livros = livros;
-      console.log(this.livros)
+    this.livroService.organizarLivrosPorGenero().subscribe((livrosPorGenero) => {
+      this.generosComLivros = this.livroService.generos.map((genero) => ({
+        genero,
+        livros: livrosPorGenero.get(genero.id) ?? []
+      }));
     });
   }
 
