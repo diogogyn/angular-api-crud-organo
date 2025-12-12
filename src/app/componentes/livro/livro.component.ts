@@ -3,6 +3,7 @@ import { Component, input } from '@angular/core';
 
 import { Livro } from './livro';
 import { BotaoComponent } from '../botao/botao.component';
+import { LivroService } from '../../services/livro.service';
 
 @Component({
   selector: 'app-livro',
@@ -14,11 +15,14 @@ import { BotaoComponent } from '../botao/botao.component';
   styleUrl: './livro.component.css'
 })
 export class LivroComponent {
-
+  constructor(private livroService: LivroService){}
   livro = input.required<Livro>();
 
   alternarFavorito() {
-    this.livro().favorito = !this.livro().favorito;
+    const livroAtualizado = { ...this.livro(), favorito: !this.livro().favorito}
+    this.livroService.atualizarFavorito(livroAtualizado).subscribe(() =>{
+      this.livro().favorito = livroAtualizado.favorito
+    })
   }
 
 }
