@@ -10,7 +10,7 @@ export const routes: Routes = [
     component: CriarLivroComponent
   },
   {
-    path: 'editar-livro',
+    path: 'editar-livro/:id',
     component: EditarLivroComponent
   },
   {
